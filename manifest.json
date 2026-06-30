@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Photoplus A11y Patch",
+  "description": "Adds keyboard, focus, semantic, and dialog accessibility fixes to Photoplus public live pages.",
+  "version": "0.2.23",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://live.photoplus.cn/live/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

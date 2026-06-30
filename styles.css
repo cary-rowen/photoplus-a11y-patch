@@ -1,0 +1,59 @@
+html.photoplus-a11y-ready {
+  scroll-behavior: auto !important;
+}
+
+.photoplus-a11y-sr-only {
+  border: 0 !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  position: absolute !important;
+  white-space: nowrap !important;
+  width: 1px !important;
+}
+
+.photoplus-a11y-skip {
+  background: #fff !important;
+  color: #111 !important;
+  font: 16px/1.4 system-ui, sans-serif !important;
+  left: 12px !important;
+  padding: 8px 12px !important;
+  position: fixed !important;
+  top: 12px !important;
+  transform: translateY(-150%) !important;
+  z-index: 2147483647 !important;
+}
+
+.photoplus-a11y-skip:focus {
+  transform: translateY(0) !important;
+}
+
+[data-photoplus-a11y]:focus-visible,
+.activity-item:focus-visible,
+.hot-item:focus-visible,
+.banner--img:focus-visible,
+.nav-item:focus-visible,
+.el-tabs__item:focus-visible {
+  outline: 3px solid #1677ff !important;
+  outline-offset: 2px !important;
+}
+
+[data-photoplus-a11y="button"] {
+  box-sizing: border-box !important;
+  min-height: 24px !important;
+  min-width: 24px !important;
+}
+
+[role="dialog"][data-photoplus-a11y-dialog]:focus {
+  outline: none !important;
+}
+
+.nav-float__ul li:focus .mobile-ewm,
+.nav-float__ul li:focus-within .mobile-ewm {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
