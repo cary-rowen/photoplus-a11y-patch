@@ -47,6 +47,13 @@ Build the Chrome Web Store upload zip:
 powershell -ExecutionPolicy Bypass -File tools/package.ps1
 ```
 
+GitHub Releases are created from version tags. The tag must match the extension version in `manifest.json`:
+
+```bash
+git tag v0.2.23
+git push origin v0.2.23
+```
+
 ## Development Checks
 
 ```bash

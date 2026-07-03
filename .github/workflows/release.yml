@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check version
+        shell: pwsh
+        run: |
+          $manifest = Get-Content -LiteralPath manifest.json -Raw | ConvertFrom-Json
+          $tag = "${{ github.ref_name }}"
+          $expected = "v$($manifest.version)"
+          if ($tag -ne $expected) {
+            throw "Tag $tag does not match manifest version $expected"
+          }
+
+      - name: Build package
+        shell: pwsh
+        run: ./tools/package.ps1
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          zip="dist/photoplus-a11y-patch-${TAG#v}.zip"
+          gh release create "$TAG" "$zip" \
+            --title "$TAG" \
+            --notes "Chrome extension package for Photoplus A11y Patch $TAG."
